@@ -1,0 +1,4 @@
+project_id = "zjlzfcmzxbiaofmcyldl"
+
+[functions.copilot]
+verify_jwt = false

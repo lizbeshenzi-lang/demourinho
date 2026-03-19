@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 38% 6%;
+    --foreground: 210 40% 93%;
+
+    --card: 222 30% 10%;
+    --card-foreground: 210 40% 93%;
+
+    --popover: 222 30% 10%;
+    --popover-foreground: 210 40% 93%;
+
+    --primary: 183 100% 50%;
+    --primary-foreground: 222 38% 6%;
+
+    --secondary: 271 91% 65%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 25% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 271 91% 65%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 100% 65%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 149 100% 57%;
+    --success-foreground: 222 38% 6%;
+
+    --border: 222 20% 18%;
+    --input: 222 20% 18%;
+    --ring: 183 100% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 222 30% 8%;
+    --sidebar-foreground: 210 40% 93%;
+    --sidebar-primary: 183 100% 50%;
+    --sidebar-primary-foreground: 222 38% 6%;
+    --sidebar-accent: 271 91% 65%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 20% 18%;
+    --sidebar-ring: 183 100% 50%;
+
+    /* Custom tokens */
+    --glow-cyan: 183 100% 50%;
+    --glow-purple: 271 91% 65%;
+    --gain: 149 100% 57%;
+    --loss: 0 100% 65%;
+    --surface: 222 25% 12%;
+    --surface-hover: 222 25% 16%;
+  }
+
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 222 38% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 38% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 38% 10%;
+
+    --primary: 183 80% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 271 70% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 10% 40%;
+
+    --accent: 271 70% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 149 60% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 183 80% 35%;
+
+    --sidebar-background: 0 0% 97%;
+    --sidebar-foreground: 222 38% 10%;
+    --sidebar-primary: 183 80% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 271 70% 55%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 13% 88%;
+    --sidebar-ring: 183 80% 35%;
+
+    --glow-cyan: 183 80% 35%;
+    --glow-purple: 271 70% 55%;
+    --gain: 149 60% 35%;
+    --loss: 0 80% 50%;
+    --surface: 220 14% 94%;
+    --surface-hover: 220 14% 90%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .glow-cyan {
+    box-shadow: 0 0 20px hsl(183 100% 50% / 0.3), 0 0 60px hsl(183 100% 50% / 0.1);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px hsl(271 91% 65% / 0.3), 0 0 60px hsl(271 91% 65% / 0.1);
+  }
+
+  .glow-cyan-text {
+    text-shadow: 0 0 20px hsl(183 100% 50% / 0.5), 0 0 40px hsl(183 100% 50% / 0.2);
+  }
+
+  .glow-purple-text {
+    text-shadow: 0 0 20px hsl(271 91% 65% / 0.5), 0 0 40px hsl(271 91% 65% / 0.2);
+  }
+
+  .gradient-border {
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, hsl(183 100% 50% / 0.5), hsl(271 91% 65% / 0.5));
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+  }
+
+  .bg-glass {
+    background: hsl(222 25% 12% / 0.8);
+    backdrop-filter: blur(20px);
+  }
+
+  .bg-gradient-hero {
+    background: radial-gradient(ellipse at 20% 50%, hsl(183 100% 50% / 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, hsl(271 91% 65% / 0.08) 0%, transparent 50%),
+                hsl(222 38% 6%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--glow-cyan)), hsl(var(--glow-purple)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-ticker {
+    animation: ticker 40s linear infinite;
+  }
+
+  .animate-ticker:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent 0%, hsl(183 100% 50% / 0.08) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .animate-gradient-shift {
+    background-size: 200% 200%;
+    animation: gradient-shift 6s ease infinite;
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-8px) rotate(1deg); }
+    66% { transform: translateY(4px) rotate(-1deg); }
+  }
+
+  .animate-float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+
+  @keyframes scale-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+
+  .animate-scale-pulse {
+    animation: scale-pulse 4s ease-in-out infinite;
+  }
+}
